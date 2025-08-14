@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Area & Perimeter Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: #f4f4f4;
+    }
+    h1 {
+      color: #333;
+    }
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      background: #4CAF50;
+      color: white;
+    }
+    button:hover {
+      background: #45a049;
+    }
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: white;
+      border-radius: 5px;
+      display: inline-block;
+      min-width: 200px;
+      font-size: 18px;
+      box-shadow: 0 0 5px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Area & Perimeter Calculator</h1>
+
+  <button onclick="squareCalc()">Square</button>
+  <button onclick="rectangleCalc()">Rectangle</button>
+  <button onclick="circleCalc()">Circle</button>
+
+  <div id="result">Result will appear here</div>
+
+  <script>
+    function squareCalc() {
+      let side = parseFloat(prompt("Enter the side length of the square:"));
+      if (isNaN(side) || side <= 0) {
+        alert("Please enter a valid positive number.");
+        return;
+      }
+      let area = side * side;
+      let perimeter = 4 * side;
+      document.getElementById("result").innerText =
+        `Square → Area: ${area}, Perimeter: ${perimeter}`;
+    }
+
+    function rectangleCalc() {
+      let length = parseFloat(prompt("Enter the length of the rectangle:"));
+      let width = parseFloat(prompt("Enter the width of the rectangle:"));
+      if (isNaN(length) || isNaN(width) || length <= 0 || width <= 0) {
+        alert("Please enter valid positive numbers.");
+        return;
+      }
+      let area = length * width;
+      let perimeter = 2 * (length + width);
+      document.getElementById("result").innerText =
+        `Rectangle → Area: ${area}, Perimeter: ${perimeter}`;
+    }
+
+    function circleCalc() {
+      let radius = parseFloat(prompt("Enter the radius of the circle:"));
+      if (isNaN(radius) || radius <= 0) {
+        alert("Please enter a valid positive number.");
+        return;
+      }
+      let area = Math.PI * radius * radius;
+      let perimeter = 2 * Math.PI * radius;
+      document.getElementById("result").innerText =
+        `Circle → Area: ${area.toFixed(2)}, Circumference: ${perimeter.toFixed(2)}`;
+    }
+  </script>
+
+</body>
+</html>
